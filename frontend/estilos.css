@@ -1,0 +1,133 @@
+/* Colores por rol. Las series usan la paleta categórica validada para daltonismo (azul, naranja, aqua). */
+:root {
+  color-scheme: light;
+  --plano: #f9f9f9;
+  --superficie: #ffffff;
+  --texto: #191919;
+  --texto-2: #666666;
+  --cuadricula: #e7e7e7;
+  --eje: #c2c2c2;
+  --borde: rgba(11, 11, 11, 0.10);
+  --acento: #1b64be;
+  --serie-1: #257de0;
+  --serie-2: #f47230;
+  --serie-3: #00b894;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --plano: #0b0b0b;
+    --superficie: #191919;
+    --texto: #efefef;
+    --texto-2: #9c9c9c;
+    --cuadricula: #303030;
+    --eje: #474747;
+    --borde: rgba(255, 255, 255, 0.10);
+    --acento: #338ced;
+    --serie-1: #338ced;
+    --serie-2: #e76624;
+    --serie-3: #00a888;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--plano);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.cabecera, main, .pie {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.cabecera { padding-top: 32px; }
+.cabecera h1 { margin: 0 0 8px; font-size: 26px; font-weight: 600; }
+.cabecera p { margin: 0 0 24px; color: var(--texto-2); max-width: 760px; }
+
+.tarjeta {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+}
+.tarjeta h2 { margin: 0 0 8px; font-size: 18px; font-weight: 600; }
+.tarjeta h3 { margin: 20px 0 8px; font-size: 15px; font-weight: 600; }
+
+.nota { color: var(--texto-2); font-size: 13.5px; margin: 6px 0 12px; }
+
+/* Controles en una fila */
+.fila { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--texto-2); }
+label.ancho { flex: 1 1 320px; }
+input, select {
+  font: inherit;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1px solid var(--eje);
+  border-radius: 6px;
+  padding: 6px 8px;
+  min-width: 110px;
+}
+label.ancho select { width: 100%; }
+button {
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--acento);
+  border: none;
+  border-radius: 6px;
+  padding: 8px 18px;
+  cursor: pointer;
+}
+button.secundario { color: var(--acento); background: transparent; border: 1px solid var(--acento); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.filtros { position: sticky; top: 0; z-index: 1; }
+.filtros .nota { margin-bottom: 0; }
+
+/* Progreso de las tres solicitudes */
+.progreso { margin: 0; padding-left: 20px; font-size: 14px; }
+.progreso .error { color: #dc3c3d; }
+
+/* Mientras llega una nueva ejecución, los resultados anteriores se atenúan */
+.resultados.cargando { opacity: 0.5; }
+
+/* Tablas */
+.desplazable { overflow-x: auto; }
+.desplazable.alto { max-height: 520px; overflow-y: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--cuadricula); white-space: nowrap; }
+th { color: var(--texto-2); font-weight: 600; position: sticky; top: 0; background: var(--superficie); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.ancho { white-space: normal; min-width: 240px; }
+.vacio { color: var(--texto-2); font-style: italic; }
+
+details { margin-top: 10px; }
+summary { cursor: pointer; color: var(--acento); font-size: 14px; }
+
+.contenedor-grafico { position: relative; height: 300px; }
+
+/* Inspector */
+.datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0 0; }
+.datos div { border: 1px solid var(--borde); border-radius: 8px; padding: 10px 12px; }
+.datos dt { color: var(--texto-2); font-size: 13px; }
+.datos dd { margin: 2px 0 0; font-size: 18px; font-weight: 600; }
+.dibujo {
+  margin: 0;
+  padding: 12px;
+  overflow-x: auto;
+  background: var(--plano);
+  border-radius: 8px;
+  font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace;
+  font-size: 12px;
+  line-height: 1.15;
+}
+
+.pie { color: var(--texto-2); font-size: 13px; padding-top: 8px; padding-bottom: 32px; }

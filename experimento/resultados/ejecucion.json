@@ -1,0 +1,36 @@
+{
+  "semilla": 2026,
+  "repeticiones": 100,
+  "alfa": 0.05,
+  "shots": [
+    100,
+    1000
+  ],
+  "ruidos": [
+    0.0,
+    0.01,
+    0.02,
+    0.05
+  ],
+  "referencias": [
+    "calibrada",
+    "ideal"
+  ],
+  "conjuntos": [
+    "C1",
+    "C1p",
+    "C2"
+  ],
+  "mutantes": 135,
+  "circuitos_por_repeticion": 276,
+  "ejecuciones_en_aer": 220800,
+  "shots_totales": 123840000,
+  "segundos": 320.9,
+  "python": "3.12.10",
+  "qiskit": "2.6.2",
+  "qiskit_aer": "0.18.4",
+  "numpy": "2.5.1",
+  "scipy": "1.18.1",
+  "pandas": "3.0.3",
+  "sistema": "Windows-11-10.0.26300-SP0"
+}

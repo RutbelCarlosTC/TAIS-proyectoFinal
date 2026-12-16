@@ -1,0 +1,654 @@
+{
+ "tablas": {
+  "Tabla 9": [
+   [
+    "Conjunto",
+    "Casos con 2, 3 y 4 qubits",
+    "Ejecuciones por repetición",
+    "MS medio (%)",
+    "Rango del MS (%)",
+    "Muertos / inestables / vivos",
+    "Falsas alarmas (%)"
+   ],
+   [
+    "C1",
+    "1, 1, 1",
+    "84",
+    "80,57",
+    "74,29–85,71",
+    "49 / 9 / 12",
+    "4,00"
+   ],
+   [
+    "C1′",
+    "1, 1, 1",
+    "84",
+    "85,31",
+    "81,43–88,57",
+    "56 / 5 / 9",
+    "2,67"
+   ],
+   [
+    "C2",
+    "2, 2, 2",
+    "168",
+    "90,44",
+    "90,00–92,86",
+    "63 / 0 / 7",
+    "2,33"
+   ],
+   [
+    "C3",
+    "4, 8, 16",
+    "892",
+    "90,44",
+    "90,00–94,29",
+    "63 / 0 / 7",
+    "2,67"
+   ]
+  ],
+  "Tabla 10": [
+   [
+    "Conjunto",
+    "2 qubits (14)",
+    "3 qubits (24)",
+    "4 qubits (32)",
+    "Total (70)"
+   ],
+   [
+    "C1",
+    "14",
+    "15",
+    "20",
+    "49"
+   ],
+   [
+    "C1′",
+    "14",
+    "18",
+    "24",
+    "56"
+   ],
+   [
+    "C2",
+    "14",
+    "21",
+    "28",
+    "63"
+   ],
+   [
+    "C3",
+    "14",
+    "21",
+    "28",
+    "63"
+   ]
+  ],
+  "Tabla 11": [
+   [
+    "Operador y posición",
+    "2 qubits (original: 100,00)",
+    "3 qubits (original: 94,53)",
+    "4 qubits (original: 96,13)"
+   ],
+   [
+    "X en A",
+    "100,00",
+    "94,53",
+    "96,13"
+   ],
+   [
+    "X en B",
+    "0,00",
+    "38,28",
+    "67,93"
+   ],
+   [
+    "X en C",
+    "0,00",
+    "0,78",
+    "0,26"
+   ],
+   [
+    "Z en A",
+    "0,00",
+    "0,78",
+    "0,26"
+   ],
+   [
+    "Z en B",
+    "0,00",
+    "0,78",
+    "0,26"
+   ],
+   [
+    "Z en C",
+    "100,00",
+    "94,53",
+    "96,13"
+   ],
+   [
+    "RY en A",
+    "96,19",
+    "87,67–94,25",
+    "90,58–94,39"
+   ],
+   [
+    "RY en B",
+    "96,19",
+    "87,67–94,25",
+    "90,58–94,39"
+   ],
+   [
+    "RY en C",
+    "96,19",
+    "87,67–94,25",
+    "90,58–94,39"
+   ]
+  ],
+  "Tabla 12": [
+   [
+    "Operador y posición",
+    "Mutantes",
+    "C1",
+    "C1′",
+    "C2",
+    "C3",
+    "Clase exacta"
+   ],
+   [
+    "X en A",
+    "9",
+    "0",
+    "0",
+    "0",
+    "0",
+    "9 equivalentes"
+   ],
+   [
+    "X en B",
+    "9",
+    "9",
+    "9",
+    "9",
+    "9",
+    "9 observables"
+   ],
+   [
+    "X en C",
+    "9",
+    "9",
+    "9",
+    "9",
+    "9",
+    "9 observables"
+   ],
+   [
+    "Z en A",
+    "9",
+    "9",
+    "9",
+    "9",
+    "9",
+    "9 observables"
+   ],
+   [
+    "Z en B",
+    "9",
+    "9",
+    "9",
+    "9",
+    "9",
+    "9 observables"
+   ],
+   [
+    "Z en C",
+    "9",
+    "0",
+    "0",
+    "0",
+    "0",
+    "2 equivalentes, 7 heridos"
+   ],
+   [
+    "RY en A",
+    "9",
+    "2",
+    "9",
+    "9",
+    "9",
+    "9 observables"
+   ],
+   [
+    "RY en B",
+    "9",
+    "9",
+    "2",
+    "9",
+    "9",
+    "9 observables"
+   ],
+   [
+    "RY en C",
+    "9",
+    "2",
+    "9",
+    "9",
+    "9",
+    "9 observables"
+   ],
+   [
+    "Total",
+    "81",
+    "49",
+    "56",
+    "63",
+    "63",
+    "11 equivalentes, 7 heridos, 63 observables"
+   ]
+  ],
+  "Tabla 13": [
+   [
+    "Clase",
+    "Criterio",
+    "2 qubits",
+    "3 qubits",
+    "4 qubits",
+    "Total",
+    "Mutantes"
+   ],
+   [
+    "Equivalente",
+    "Mismo estado final que el original, salvo una fase global.",
+    "4",
+    "3",
+    "4",
+    "11",
+    "X en A (9) y Z en C con 2 qubits (2)."
+   ],
+   [
+    "Herido",
+    "Estado final distinto, con las mismas probabilidades de salida para todo objetivo.",
+    "0",
+    "3",
+    "4",
+    "7",
+    "Z en C con 3 y 4 qubits."
+   ],
+   [
+    "Observable",
+    "Cambia la probabilidad de éxito de al menos un objetivo.",
+    "14",
+    "21",
+    "28",
+    "63",
+    "Los demás."
+   ]
+  ],
+  "Tabla 14": [
+   [
+    "Conjunto",
+    "Mutantes",
+    "Caída en el objetivo (puntos)",
+    "Tasa de detección (%)",
+    "Potencia exacta (%)",
+    "Veredicto"
+   ],
+   [
+    "C1",
+    "RY en A y C, 3 qubits (6)",
+    "0,28",
+    "4–16",
+    "8,92",
+    "5 vivos, 1 inestable"
+   ],
+   [
+    "C1",
+    "RY en A y C, 4 qubits (8)",
+    "1,74",
+    "77–88",
+    "81,76",
+    "8 inestables"
+   ],
+   [
+    "C1′",
+    "RY en B, 3 qubits (3)",
+    "0,28",
+    "3–15",
+    "8,92",
+    "2 vivos, 1 inestable"
+   ],
+   [
+    "C1′",
+    "RY en B, 4 qubits (4)",
+    "1,74",
+    "77–87",
+    "81,76",
+    "4 inestables"
+   ]
+  ],
+  "Tabla 15": [
+   [
+    "Conjunto",
+    "Shots",
+    "ε = 0",
+    "ε = 0,01",
+    "ε = 0,02",
+    "ε = 0,05"
+   ],
+   [
+    "C1",
+    "100",
+    "70,51",
+    "65,26",
+    "62,37",
+    "58,09"
+   ],
+   [
+    "C1",
+    "1 000",
+    "80,57",
+    "77,34",
+    "75,86",
+    "73,27"
+   ],
+   [
+    "C1",
+    "10 000",
+    "84,47",
+    "84,37",
+    "83,69",
+    "82,57"
+   ],
+   [
+    "C2",
+    "100",
+    "80,54",
+    "73,33",
+    "69,16",
+    "61,16"
+   ],
+   [
+    "C2",
+    "1 000",
+    "90,44",
+    "90,43",
+    "90,24",
+    "88,93"
+   ],
+   [
+    "C2",
+    "10 000",
+    "90,56",
+    "90,51",
+    "90,36",
+    "90,51"
+   ],
+   [
+    "C3",
+    "100",
+    "88,71",
+    "81,06",
+    "75,83",
+    "66,23"
+   ],
+   [
+    "C3",
+    "1 000",
+    "90,44",
+    "90,57",
+    "90,44",
+    "90,41"
+   ],
+   [
+    "C3",
+    "10 000",
+    "90,44",
+    "90,51",
+    "90,37",
+    "90,44"
+   ]
+  ],
+  "Tabla 16": [
+   [
+    "Referencia",
+    "Shots",
+    "ε = 0",
+    "ε = 0,01",
+    "ε = 0,02",
+    "ε = 0,05"
+   ],
+   [
+    "Ideal",
+    "100",
+    "2,00",
+    "65,67",
+    "94,00",
+    "100,00"
+   ],
+   [
+    "Ideal",
+    "1 000",
+    "2,33",
+    "100,00",
+    "100,00",
+    "100,00"
+   ],
+   [
+    "Ideal",
+    "10 000",
+    "2,67",
+    "100,00",
+    "100,00",
+    "100,00"
+   ],
+   [
+    "Calibrada",
+    "100",
+    "2,00",
+    "3,67",
+    "4,00",
+    "2,00"
+   ],
+   [
+    "Calibrada",
+    "1 000",
+    "2,33",
+    "3,00",
+    "6,00",
+    "7,00"
+   ],
+   [
+    "Calibrada",
+    "10 000",
+    "2,67",
+    "5,33",
+    "3,67",
+    "4,33"
+   ]
+  ],
+  "Tabla 17": [
+   [
+    "Conjunto",
+    "Shots",
+    "Desviación estándar del MS (puntos)",
+    "Rango del MS (%)",
+    "Inestables"
+   ],
+   [
+    "C1",
+    "100",
+    "2,80",
+    "64,29–77,14",
+    "15"
+   ],
+   [
+    "C1",
+    "1 000",
+    "2,11",
+    "74,29–85,71",
+    "9"
+   ],
+   [
+    "C1",
+    "10 000",
+    "1,83",
+    "81,43–91,43",
+    "6"
+   ],
+   [
+    "C2",
+    "100",
+    "2,91",
+    "72,86–88,57",
+    "21"
+   ],
+   [
+    "C2",
+    "1 000",
+    "0,78",
+    "90,00–92,86",
+    "0"
+   ],
+   [
+    "C2",
+    "10 000",
+    "0,88",
+    "90,00–92,86",
+    "1"
+   ],
+   [
+    "C3",
+    "100",
+    "1,62",
+    "82,86–91,43",
+    "1"
+   ],
+   [
+    "C3",
+    "1 000",
+    "0,80",
+    "90,00–94,29",
+    "0"
+   ],
+   [
+    "C3",
+    "10 000",
+    "0,75",
+    "90,00–92,86",
+    "0"
+   ]
+  ],
+  "Tabla 18": [
+   [
+    "Tamaño",
+    "Conjunto",
+    "Mutantes",
+    "Potencia 0,80",
+    "Potencia 0,95",
+    "Shots totales para 0,95"
+   ],
+   [
+    "3 qubits",
+    "C1",
+    "RY en A y C",
+    "41 815",
+    "73 361",
+    "73 361"
+   ],
+   [
+    "3 qubits",
+    "C1",
+    "RY en B",
+    "100",
+    "184",
+    "184"
+   ],
+   [
+    "3 qubits",
+    "C2",
+    "RY en A, B y C",
+    "127",
+    "212",
+    "424"
+   ],
+   [
+    "3 qubits",
+    "C3",
+    "RY en A, B y C",
+    "61",
+    "96",
+    "768"
+   ],
+   [
+    "4 qubits",
+    "C1",
+    "RY en A y C",
+    "898",
+    "1 612",
+    "1 612"
+   ],
+   [
+    "4 qubits",
+    "C1",
+    "RY en B",
+    "120",
+    "216",
+    "216"
+   ],
+   [
+    "4 qubits",
+    "C2",
+    "RY en A, B y C",
+    "126",
+    "234",
+    "468"
+   ],
+   [
+    "4 qubits",
+    "C3",
+    "RY en A, B y C",
+    "49",
+    "77",
+    "1 232"
+   ]
+  ]
+ },
+ "cifras": {
+  "mutantes por clase": {
+   "observable": 63,
+   "equivalente": 11,
+   "herido": 7
+  },
+  "mutantes que aumentan el éxito en algún objetivo": 0,
+  "comportamientos distintos entre los observables": 50,
+  "éxito calibrado del original, 3 qubits y ε = 0,02 (%)": "89,02",
+  "fidelidad mínima de los heridos por tamaño": {
+   "3": 0.8789,
+   "4": 0.9192
+  },
+  "tasa de detección de los heridos, mínima y máxima (%)": [
+   "0,00",
+   "11,00"
+  ],
+  "potencia exacta máxima de los heridos (%)": "4,99",
+  "distancia en base X de los heridos": {
+   "3": 0.125,
+   "4": 0.0635
+  },
+  "configuraciones con referencia calibrada": 48,
+  "falsas alarmas observadas con referencia calibrada, mínima y máxima (%)": [
+   "1,33",
+   "7,67"
+  ],
+  "falsas alarmas exactas máximas con referencia calibrada (%)": "4,91",
+  "falsas alarmas con referencia ideal, ε = 0,01 y 1 000 shots (%)": {
+   "C1": "98,33",
+   "C1′": "98,67",
+   "C2": "100,00",
+   "C3": "100,00"
+  },
+  "filas de detecciones": 7056,
+  "diferencia media entre tasa simulada y potencia exacta (puntos)": "0,58"
+ }
+}

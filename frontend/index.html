@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pruebas de mutación sobre Grover</title>
+  <link rel="stylesheet" href="estilos.css">
+  <!-- Chart.js dibuja los gráficos. -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="cabecera">
+    <h1>Pruebas de mutación sobre el algoritmo de Grover</h1>
+    <p>135 mutantes de Grover con 2, 3 y 4 qubits, generados por adición, eliminación y sustitución de
+      compuertas y ejecutados en el simulador Qiskit Aer. Cada conjunto de prueba decide con una prueba
+      binomial si detecta al mutante.</p>
+  </header>
+
+  <main>
+    <!-- 1. Parámetros de la ejecución -->
+    <section class="tarjeta">
+      <h2>1. Ejecutar el experimento</h2>
+      <form id="form-ejecucion" class="fila">
+        <label>Semilla
+          <input id="semilla" type="number" min="0" max="2147483647" step="1" required>
+        </label>
+        <label>Repeticiones (1 a 100)
+          <input id="repeticiones" type="number" min="1" max="100" step="1" required>
+        </label>
+        <button type="submit" id="boton-ejecutar">Ejecutar</button>
+      </form>
+      <p class="nota">La interfaz pide al servidor los experimentos de 2, 3 y 4 qubits, uno tras otro. Con 10
+        repeticiones tarda alrededor de un minuto; con 100, varios minutos.</p>
+      <ol id="progreso" class="progreso"></ol>
+    </section>
+
+    <!-- Filtros: actúan sobre los resultados ya calculados (secciones 2 a 5) -->
+    <section class="tarjeta filtros" aria-label="Filtros de los resultados">
+      <div class="fila">
+        <label>Shots por caso
+          <select id="filtro-shots">
+            <option value="100">100</option>
+            <option value="1000" selected>1 000</option>
+          </select>
+        </label>
+        <label>Ruido de lectura ε
+          <select id="filtro-ruido">
+            <option value="0" selected>0</option>
+            <option value="0.01">0,01</option>
+            <option value="0.02">0,02</option>
+            <option value="0.05">0,05</option>
+          </select>
+        </label>
+        <label>Referencia
+          <select id="filtro-referencia">
+            <option value="calibrada" selected>Calibrada</option>
+            <option value="ideal">Ideal</option>
+          </select>
+        </label>
+        <button type="button" id="boton-csv" class="secundario" disabled>Descargar CSV</button>
+      </div>
+      <p id="estado-resultados" class="nota">Todavía no hay resultados.</p>
+    </section>
+
+    <div id="resultados" class="resultados">
+      <!-- 2. Efectividad de los conjuntos -->
+      <section class="tarjeta">
+        <h2>2. Efectividad de los conjuntos de prueba</h2>
+        <p class="nota">MS: mutantes no equivalentes muertos ÷ no equivalentes, promedio de las repeticiones.
+          MS ampliado: además cuenta a los heridos, que la fidelidad distingue del original. Un mutante muere
+          si se detecta en el 90 % o más de las repeticiones y sigue vivo si se detecta en el 10 % o menos.</p>
+        <div class="desplazable"><table id="tabla-conjuntos"></table></div>
+      </section>
+
+      <!-- 3. MS según el ruido -->
+      <section class="tarjeta">
+        <h2>3. MS según el ruido de lectura</h2>
+        <p class="nota">Con los shots y la referencia elegidos arriba, para los cuatro niveles de ruido.</p>
+        <div class="contenedor-grafico">
+          <canvas id="grafico-ruido" role="img" aria-label="MS medio de cada conjunto según el ruido de lectura"></canvas>
+        </div>
+        <details>
+          <summary>Ver como tabla</summary>
+          <div class="desplazable"><table id="tabla-ruido"></table></div>
+        </details>
+      </section>
+
+      <!-- 4. Muertos por operador -->
+      <section class="tarjeta">
+        <h2>4. Mutantes muertos por operador</h2>
+        <div class="desplazable"><table id="tabla-operadores"></table></div>
+      </section>
+
+      <!-- 5. Detalle por mutante -->
+      <section class="tarjeta">
+        <h2>5. Detalle por mutante</h2>
+        <div class="fila">
+          <label>Qubits
+            <select id="tabla-n">
+              <option value="">Todos</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+            </select>
+          </label>
+          <label>Operador
+            <select id="tabla-operador">
+              <option value="">Todos</option>
+              <option value="adicion">Adición</option>
+              <option value="eliminacion">Eliminación</option>
+              <option value="sustitucion">Sustitución</option>
+            </select>
+          </label>
+          <label>Clase
+            <select id="tabla-clase">
+              <option value="">Todas</option>
+              <option value="observable">Observable</option>
+              <option value="herido">Herido</option>
+              <option value="equivalente">Equivalente</option>
+            </select>
+          </label>
+        </div>
+        <p class="nota">Tasa de detección de cada conjunto (% de repeticiones) y su veredicto.</p>
+        <div class="desplazable alto"><table id="tabla-mutantes"></table></div>
+      </section>
+    </div>
+
+    <!-- 6. Inspector: no depende de la ejecución -->
+    <section class="tarjeta">
+      <h2>6. Inspector de un mutante</h2>
+      <p class="nota">Probabilidades exactas, calculadas con el vector de estado de Aer, sin shots ni ruido.</p>
+      <div class="fila">
+        <label>Qubits
+          <select id="insp-n">
+            <option value="2">2</option>
+            <option value="3" selected>3</option>
+            <option value="4">4</option>
+          </select>
+        </label>
+        <label class="ancho">Mutante
+          <select id="insp-mutante"></select>
+        </label>
+        <label>Objetivo
+          <select id="insp-objetivo"></select>
+        </label>
+      </div>
+      <dl id="insp-datos" class="datos"></dl>
+      <h3>Circuito</h3>
+      <pre id="insp-dibujo" class="dibujo" aria-label="Dibujo del circuito"></pre>
+      <h3>Probabilidad de cada salida</h3>
+      <div class="contenedor-grafico">
+        <canvas id="grafico-probabilidades" role="img" aria-label="Probabilidad de cada salida del original y del mutante"></canvas>
+      </div>
+      <details>
+        <summary>Ver como tabla</summary>
+        <div class="desplazable"><table id="tabla-probabilidades"></table></div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="pie">
+    Simulación local con Qiskit Aer: no se usa hardware cuántico real.
+  </footer>
+</body>
+</html>

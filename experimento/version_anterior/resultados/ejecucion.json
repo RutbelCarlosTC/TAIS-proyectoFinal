@@ -1,0 +1,30 @@
+{
+  "semilla": 2026,
+  "repeticiones": 100,
+  "alfa": 0.05,
+  "shots": [
+    100,
+    1000,
+    10000
+  ],
+  "ruidos": [
+    0.0,
+    0.01,
+    0.02,
+    0.05
+  ],
+  "referencias": [
+    "calibrada",
+    "ideal"
+  ],
+  "circuitos": 892,
+  "ejecuciones": 1070400,
+  "shots_totales": 3960480000,
+  "segundos": 3.6,
+  "python": "3.12.10",
+  "qiskit": "2.6.2",
+  "numpy": "2.5.1",
+  "scipy": "1.18.1",
+  "pandas": "3.0.3",
+  "sistema": "Windows-11-10.0.26300-SP0"
+}

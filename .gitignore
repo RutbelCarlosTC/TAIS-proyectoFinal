@@ -1,0 +1,14 @@
+# Archivos generados por Python
+__pycache__/
+*.pyc
+
+# Entornos virtuales
+.venv/
+venv/
+
+# Configuración local del editor
+.vscode/
+.idea/
+
+# Variables de entorno locales (nunca se suben)
+.env

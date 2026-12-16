@@ -1,0 +1,3 @@
+# Guarda los archivos de texto con saltos de línea uniformes en el repositorio,
+# aunque el equipo trabaje en Windows y el servidor de despliegue sea Linux.
+* text=auto

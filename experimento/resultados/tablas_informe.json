@@ -1,0 +1,690 @@
+{
+ "tablas": {
+  "PI1: conjuntos de prueba": [
+   [
+    "Conjunto",
+    "Casos con 2, 3 y 4 qubits",
+    "Ejecuciones por repetición",
+    "MS medio (%)",
+    "Rango del MS (%)",
+    "MS ampliado medio (%)",
+    "Muertos / inestables / vivos",
+    "Falsas alarmas (%)"
+   ],
+   [
+    "C1",
+    "1, 1, 1",
+    "138",
+    "89,15",
+    "86,29–91,94",
+    "94,54",
+    "103 / 12 / 9",
+    "2,33"
+   ],
+   [
+    "C1′",
+    "1, 1, 1",
+    "138",
+    "91,93",
+    "89,52–94,35",
+    "97,27",
+    "110 / 6 / 8",
+    "2,33"
+   ],
+   [
+    "C2",
+    "2, 2, 2",
+    "276",
+    "94,59",
+    "94,35–95,97",
+    "100,00",
+    "117 / 0 / 7",
+    "2,33"
+   ]
+  ],
+  "PI1: muertos por tamaño": [
+   [
+    "Conjunto",
+    "2 qubits (26)",
+    "3 qubits (42)",
+    "4 qubits (56)",
+    "Total (124)"
+   ],
+   [
+    "C1",
+    "26",
+    "33",
+    "44",
+    "103"
+   ],
+   [
+    "C1′",
+    "26",
+    "36",
+    "48",
+    "110"
+   ],
+   [
+    "C2",
+    "26",
+    "39",
+    "52",
+    "117"
+   ]
+  ],
+  "PI2: éxito exacto por operador y posición": [
+   [
+    "Operador y posición",
+    "2 qubits (original: 100,00)",
+    "3 qubits (original: 94,53)",
+    "4 qubits (original: 96,13)"
+   ],
+   [
+    "Adición de X en A",
+    "100,00",
+    "94,53",
+    "96,13"
+   ],
+   [
+    "Adición de X en B",
+    "0,00",
+    "38,28",
+    "67,93"
+   ],
+   [
+    "Adición de X en C",
+    "0,00",
+    "0,78",
+    "0,26"
+   ],
+   [
+    "Adición de Z en A",
+    "0,00",
+    "0,78",
+    "0,26"
+   ],
+   [
+    "Adición de Z en B",
+    "0,00",
+    "0,78",
+    "0,26"
+   ],
+   [
+    "Adición de Z en C",
+    "100,00",
+    "94,53",
+    "96,13"
+   ],
+   [
+    "Adición de RY en A",
+    "96,19",
+    "87,67–94,25",
+    "90,58–94,39"
+   ],
+   [
+    "Adición de RY en B",
+    "96,19",
+    "87,67–94,25",
+    "90,58–94,39"
+   ],
+   [
+    "Adición de RY en C",
+    "96,19",
+    "87,67–94,25",
+    "90,58–94,39"
+   ],
+   [
+    "Eliminación en A",
+    "50,00",
+    "39,06–56,25",
+    "43,22–53,17"
+   ],
+   [
+    "Eliminación en B",
+    "25,00",
+    "50,00",
+    "72,52"
+   ],
+   [
+    "Eliminación en C",
+    "50,00",
+    "39,06–56,25",
+    "43,22–53,17"
+   ],
+   [
+    "Sustitución en A",
+    "50,00",
+    "39,06–56,25",
+    "43,22–53,17"
+   ],
+   [
+    "Sustitución en B",
+    "25,00",
+    "78,13",
+    "90,84"
+   ],
+   [
+    "Sustitución en C",
+    "50,00",
+    "39,06–56,25",
+    "43,22–53,17"
+   ]
+  ],
+  "PI2: muertos por operador y posición": [
+   [
+    "Operador y posición",
+    "Mutantes",
+    "C1",
+    "C1′",
+    "C2",
+    "Clase exacta"
+   ],
+   [
+    "Adición de X en A",
+    "9",
+    "0",
+    "0",
+    "0",
+    "9 equivalentes"
+   ],
+   [
+    "Adición de X en B",
+    "9",
+    "9",
+    "9",
+    "9",
+    "9 observables"
+   ],
+   [
+    "Adición de X en C",
+    "9",
+    "9",
+    "9",
+    "9",
+    "9 observables"
+   ],
+   [
+    "Adición de Z en A",
+    "9",
+    "9",
+    "9",
+    "9",
+    "9 observables"
+   ],
+   [
+    "Adición de Z en B",
+    "9",
+    "9",
+    "9",
+    "9",
+    "9 observables"
+   ],
+   [
+    "Adición de Z en C",
+    "9",
+    "0",
+    "0",
+    "0",
+    "2 equivalentes, 7 heridos"
+   ],
+   [
+    "Adición de RY en A",
+    "9",
+    "2",
+    "9",
+    "9",
+    "9 observables"
+   ],
+   [
+    "Adición de RY en B",
+    "9",
+    "9",
+    "2",
+    "9",
+    "9 observables"
+   ],
+   [
+    "Adición de RY en C",
+    "9",
+    "2",
+    "9",
+    "9",
+    "9 observables"
+   ],
+   [
+    "Eliminación en A",
+    "9",
+    "9",
+    "9",
+    "9",
+    "9 observables"
+   ],
+   [
+    "Eliminación en B",
+    "9",
+    "9",
+    "9",
+    "9",
+    "9 observables"
+   ],
+   [
+    "Eliminación en C",
+    "9",
+    "9",
+    "9",
+    "9",
+    "9 observables"
+   ],
+   [
+    "Sustitución en A",
+    "9",
+    "9",
+    "9",
+    "9",
+    "9 observables"
+   ],
+   [
+    "Sustitución en B",
+    "9",
+    "9",
+    "9",
+    "9",
+    "9 observables"
+   ],
+   [
+    "Sustitución en C",
+    "9",
+    "9",
+    "9",
+    "9",
+    "9 observables"
+   ],
+   [
+    "Total",
+    "135",
+    "103",
+    "110",
+    "117",
+    "11 equivalentes, 7 heridos, 117 observables"
+   ]
+  ],
+  "PI2: muertos por operador": [
+   [
+    "Operador",
+    "Mutantes no equivalentes",
+    "Muertos con C1",
+    "Muertos con C1′",
+    "Muertos con C2"
+   ],
+   [
+    "Adición",
+    "70",
+    "49 (70,00 %)",
+    "56 (80,00 %)",
+    "63 (90,00 %)"
+   ],
+   [
+    "Eliminación",
+    "27",
+    "27 (100,00 %)",
+    "27 (100,00 %)",
+    "27 (100,00 %)"
+   ],
+   [
+    "Sustitución",
+    "27",
+    "27 (100,00 %)",
+    "27 (100,00 %)",
+    "27 (100,00 %)"
+   ],
+   [
+    "Total",
+    "124",
+    "103 (83,06 %)",
+    "110 (88,71 %)",
+    "117 (94,35 %)"
+   ]
+  ],
+  "PI3: clases exactas": [
+   [
+    "Clase",
+    "Criterio",
+    "2 qubits",
+    "3 qubits",
+    "4 qubits",
+    "Total",
+    "Mutantes"
+   ],
+   [
+    "Equivalente",
+    "Mismo estado final que el original, salvo una fase global.",
+    "4",
+    "3",
+    "4",
+    "11",
+    "Adición de X en A (9); Adición de Z en C, 2 qubits (2)"
+   ],
+   [
+    "Herido",
+    "Estado final distinto, con las mismas probabilidades de salida para todo objetivo.",
+    "0",
+    "3",
+    "4",
+    "7",
+    "Adición de Z en C, 3 y 4 qubits (7)"
+   ],
+   [
+    "Observable",
+    "Cambia la probabilidad de alguna salida en al menos un objetivo.",
+    "26",
+    "39",
+    "52",
+    "117",
+    "Los demás."
+   ]
+  ],
+  "PI3: observables que no mueren": [
+   [
+    "Conjunto",
+    "Mutantes",
+    "Caída en los objetivos (puntos)",
+    "Tasa de detección (%)",
+    "Veredicto"
+   ],
+   [
+    "C1",
+    "Adición de RY en A, 3 qubits (3)",
+    "0,28",
+    "9–15",
+    "2 vivos, 1 inestable"
+   ],
+   [
+    "C1",
+    "Adición de RY en C, 3 qubits (3)",
+    "0,28",
+    "12–15",
+    "3 inestables"
+   ],
+   [
+    "C1",
+    "Adición de RY en A, 4 qubits (4)",
+    "1,74",
+    "76–88",
+    "4 inestables"
+   ],
+   [
+    "C1",
+    "Adición de RY en C, 4 qubits (4)",
+    "1,74",
+    "75–82",
+    "4 inestables"
+   ],
+   [
+    "C1′",
+    "Adición de RY en B, 3 qubits (3)",
+    "0,28",
+    "9–11",
+    "2 vivos, 1 inestable"
+   ],
+   [
+    "C1′",
+    "Adición de RY en B, 4 qubits (4)",
+    "1,74",
+    "82–84",
+    "4 inestables"
+   ]
+  ],
+  "PI4: MS por shots y ruido": [
+   [
+    "Conjunto",
+    "Shots",
+    "ε = 0",
+    "ε = 0,01",
+    "ε = 0,02",
+    "ε = 0,05"
+   ],
+   [
+    "C1",
+    "100",
+    "82,40",
+    "78,66",
+    "76,15",
+    "74,00"
+   ],
+   [
+    "C1",
+    "1 000",
+    "89,15",
+    "87,94",
+    "86,07",
+    "84,94"
+   ],
+   [
+    "C1′",
+    "100",
+    "86,06",
+    "80,56",
+    "78,80",
+    "74,59"
+   ],
+   [
+    "C1′",
+    "1 000",
+    "91,93",
+    "90,81",
+    "90,78",
+    "88,77"
+   ],
+   [
+    "C2",
+    "100",
+    "88,34",
+    "83,32",
+    "80,18",
+    "75,34"
+   ],
+   [
+    "C2",
+    "1 000",
+    "94,59",
+    "94,55",
+    "94,60",
+    "93,52"
+   ]
+  ],
+  "PI4: falsas alarmas por referencia": [
+   [
+    "Referencia",
+    "Shots",
+    "ε = 0",
+    "ε = 0,01",
+    "ε = 0,02",
+    "ε = 0,05"
+   ],
+   [
+    "Ideal",
+    "100",
+    "2,33",
+    "65,33",
+    "92,33",
+    "100,00"
+   ],
+   [
+    "Ideal",
+    "1 000",
+    "2,33",
+    "99,33",
+    "100,00",
+    "100,00"
+   ],
+   [
+    "Calibrada",
+    "100",
+    "2,33",
+    "2,33",
+    "1,67",
+    "3,67"
+   ],
+   [
+    "Calibrada",
+    "1 000",
+    "2,33",
+    "3,67",
+    "6,00",
+    "5,00"
+   ]
+  ],
+  "PI4: repetibilidad": [
+   [
+    "Conjunto",
+    "Shots",
+    "Desviación estándar del MS (puntos)",
+    "Rango del MS (%)",
+    "Inestables"
+   ],
+   [
+    "C1",
+    "100",
+    "1,74",
+    "78,23–86,29",
+    "19"
+   ],
+   [
+    "C1",
+    "1 000",
+    "1,29",
+    "86,29–91,94",
+    "12"
+   ],
+   [
+    "C1′",
+    "100",
+    "1,95",
+    "80,65–90,32",
+    "22"
+   ],
+   [
+    "C1′",
+    "1 000",
+    "0,88",
+    "89,52–94,35",
+    "6"
+   ],
+   [
+    "C2",
+    "100",
+    "1,96",
+    "83,87–93,55",
+    "25"
+   ],
+   [
+    "C2",
+    "1 000",
+    "0,42",
+    "94,35–95,97",
+    "0"
+   ]
+  ],
+  "PI4: shots necesarios": [
+   [
+    "Conjunto",
+    "Mutantes",
+    "Potencia 0,80",
+    "Potencia 0,95",
+    "Shots totales para 0,95"
+   ],
+   [
+    "C1",
+    "Adición de RY en A, 3 qubits (3)",
+    "42 184",
+    "73 767",
+    "73 767"
+   ],
+   [
+    "C1",
+    "Adición de RY en C, 3 qubits (3)",
+    "42 184",
+    "73 767",
+    "73 767"
+   ],
+   [
+    "C1",
+    "Adición de RY en A, 4 qubits (4)",
+    "954",
+    "1 670",
+    "1 670"
+   ],
+   [
+    "C1",
+    "Adición de RY en C, 4 qubits (4)",
+    "954",
+    "1 670",
+    "1 670"
+   ],
+   [
+    "C1′",
+    "Adición de RY en B, 3 qubits (3)",
+    "42 184",
+    "73 767",
+    "73 767"
+   ],
+   [
+    "C1′",
+    "Adición de RY en B, 4 qubits (4)",
+    "954",
+    "1 670",
+    "1 670"
+   ]
+  ]
+ },
+ "cifras": {
+  "mutantes por operador": {
+   "adicion": 81,
+   "eliminacion": 27,
+   "sustitucion": 27
+  },
+  "mutantes por clase": {
+   "observable": 117,
+   "equivalente": 11,
+   "herido": 7
+  },
+  "mutantes por operador y clase": {
+   "adicion / equivalente": 11,
+   "adicion / herido": 7,
+   "adicion / observable": 63,
+   "eliminacion / observable": 27,
+   "sustitucion / observable": 27
+  },
+  "mutantes que aumentan el éxito en algún objetivo": 0,
+  "comportamientos distintos entre los observables": 96,
+  "éxito calibrado del original, 3 qubits, objetivo 000 y ε = 0,02 (%)": "88,99",
+  "fidelidad mínima de los heridos por tamaño": {
+   "3": 0.8789,
+   "4": 0.9192
+  },
+  "tasa de detección de los heridos, mínima y máxima (%)": [
+   "0,00",
+   "11,00"
+  ],
+  "distancia en base X de los heridos, mayor por tamaño": {
+   "3": 0.125,
+   "4": 0.0635
+  },
+  "configuraciones con referencia calibrada": 24,
+  "falsas alarmas con referencia calibrada, mínima y máxima (%)": [
+   "1,67",
+   "6,67"
+  ],
+  "falsas alarmas con referencia ideal, ε = 0,01 y 1 000 shots (%)": {
+   "C1": "99,33",
+   "C1′": "98,67",
+   "C2": "99,33"
+  },
+  "MS ampliado medio en la configuración base (%)": {
+   "C1": "94,54",
+   "C1′": "97,27",
+   "C2": "100,00"
+  },
+  "filas de detecciones": 6624
+ }
+}
