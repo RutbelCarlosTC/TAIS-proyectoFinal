@@ -75,7 +75,7 @@ Para actualizarla: se repiten los pasos 2 y 4, y en Render se presiona **Manual 
 
 - La primera compilación tarda varios minutos, porque instala Qiskit (en la opción C ya viene instalado en la imagen).
 - La página queda en `https://grover-mutacion....onrender.com` y la comprobación del servidor en `/api/salud`.
-- Si el servicio se creó desde el repositorio público, un `git push` **no** lo actualiza solo: hay que presionar **Manual Deploy > Deploy latest commit** en Render.
+- Con la opción A, cada `git push` a `main` vuelve a desplegar el servicio solo (Render lo marca como *Auto-Deploy*). Con las opciones B y C hay que presionar **Manual Deploy** en Render.
 
 ### Tener en cuenta
 
