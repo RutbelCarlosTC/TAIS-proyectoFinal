@@ -96,7 +96,7 @@ async function pedirJson(ruta) {
 
 function motivoError(error) {
   // fetch lanza TypeError cuando no hay conexión con el servidor.
-  return error instanceof TypeError ? `no se pudo conectar con el servidor en ${API_URL}` : error.message;
+  return error instanceof TypeError ? `no se pudo conectar con el servidor en ${API_URL || location.origin}` : error.message;
 }
 
 // ---------------------------------------------------------------------------

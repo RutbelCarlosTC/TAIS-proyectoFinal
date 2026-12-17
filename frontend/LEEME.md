@@ -4,7 +4,9 @@ Página estática en HTML, CSS y JavaScript, sin compilación. Habla con el back
 
 ## Ejecutar
 
-Con el backend encendido en http://localhost:8000:
+El backend sirve esta carpeta: con el backend encendido, se abre http://localhost:8000.
+
+Para trabajar en la página por separado, también se puede servir aparte (con el backend encendido):
 
 ```
 python -m http.server 5500
@@ -18,8 +20,7 @@ y se abre http://localhost:5500.
 |---|---|
 | `index.html` | La estructura de la página: formulario, filtros, tablas, gráficos e inspector. |
 | `estilos.css` | Los estilos, con tema claro y oscuro. |
-| `backend.js` | La URL pública del backend. En local queda vacía; Render la escribe al desplegar. |
-| `config.js` | Elige la URL del backend (local o desplegada) y los valores iniciales del formulario. |
+| `config.js` | Dónde está el backend y los valores iniciales del formulario. |
 | `app.js` | La lógica: pide los datos, calcula las métricas y dibuja tablas y gráficos. |
 
 ## Qué hace la página
@@ -41,6 +42,6 @@ y se abre http://localhost:5500.
 
 ## Desplegar
 
-Con el `render.yaml` de la raíz, Render publica esta carpeta como sitio estático y escribe la URL del backend en `backend.js` (ver `../README.md`). En otro hosting estático basta con poner la URL del backend en `backend.js` y publicar la carpeta tal como está.
+Se despliega junto con el backend, que la sirve en `/` (ver `../README.md`). Para publicarla en otro hosting estático, se pone la URL del backend en `URL_BACKEND` de `config.js` y su dirección en `ORIGENES_PERMITIDOS` del backend.
 
 Los gráficos usan Chart.js desde una CDN; si no carga, las mismas cifras siguen disponibles en "Ver como tabla".

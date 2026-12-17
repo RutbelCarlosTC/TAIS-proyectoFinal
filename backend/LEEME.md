@@ -9,13 +9,14 @@ pip install -r requirements.txt
 uvicorn main:app --reload
 ```
 
-- API: http://localhost:8000
-- Documentación interactiva (permite probar cada ruta desde el navegador): http://localhost:8000/docs
+- Página web (la carpeta `../frontend`): http://localhost:8000
+- Documentación interactiva de la API (permite probar cada ruta desde el navegador): http://localhost:8000/docs
 
 ## Rutas
 
 | Ruta | Qué devuelve |
 |---|---|
+| `GET /` | La página web de `../frontend` (archivos estáticos). |
 | `GET /api/salud` | Si el servidor responde, y las versiones de Qiskit y Qiskit Aer. |
 | `GET /api/configuracion` | Los niveles del diseño: tamaños, conjuntos, shots, ruidos, referencias y el máximo de repeticiones. |
 | `GET /api/experimento/{n}?semilla=2026&repeticiones=10` | El experimento completo de `n` qubits (2, 3 o 4): clase de cada mutante (`poblacion`), referencia calibrada (`calibracion`), tasa de detección de cada circuito en cada configuración (`detecciones`) y muertos y MS de cada repetición (`puntaje`). |
@@ -26,11 +27,12 @@ Si un parámetro no es válido (un tamaño distinto de 2, 3 o 4, repeticiones fu
 
 ## Cómo está hecho
 
-Todo está en `main.py`, en unas 150 líneas:
+Todo está en `main.py`, en unas 155 líneas:
 
 1. Agrega la carpeta `../experimento` al camino de importación e importa `grover_mutacion` y `ejecutar_experimento`.
 2. `experimento()` llama a `ejecutar(semilla, repeticiones, tamanos=(n,))`, la misma función que usa la línea de comandos, pero con un solo tamaño.
 3. Las tablas de pandas se convierten en listas de diccionarios con `como_json()`.
+4. Al final, `StaticFiles` sirve la carpeta `../frontend` en `/`, para desplegar página y API en un solo servicio.
 
 Los estados finales que calcula Aer quedan en memoria (`lru_cache` en `grover_mutacion.estado`) mientras el servidor esté encendido, como describe el artículo.
 
@@ -38,5 +40,5 @@ Los estados finales que calcula Aer quedan en memoria (`lru_cache` en `grover_mu
 
 | Variable | Para qué | Valor por defecto |
 |---|---|---|
-| `ORIGENES_PERMITIDOS` | URL de la página que puede llamar a la API (CORS). Varias se separan con comas. | `*` (cualquiera) |
+| `ORIGENES_PERMITIDOS` | Otras páginas que pueden llamar a la API desde el navegador (CORS), por ejemplo si el frontend se publica en otro servidor. Varias se separan con comas. | `*` (cualquiera) |
 | `REPETICIONES_MAX` | Máximo de repeticiones por solicitud. | `100` |

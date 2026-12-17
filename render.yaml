@@ -1,39 +1,22 @@
-# Despliegue en Render: el backend (FastAPI) y el frontend (sitio estático) como dos servicios.
-# Se crea desde el Dashboard de Render con "New > Blueprint", eligiendo este repositorio.
+# Despliegue en Render: un solo servicio web gratuito con todo el proyecto.
+# El backend (FastAPI) responde en /api e importa experimento/; además sirve la página de frontend/ en /.
+# Como el repositorio es público, se puede crear sin dar permisos de GitHub:
+#   https://render.com/deploy?repo=https://github.com/RutbelCarlosTC/TAIS-proyectoFinal
 services:
-  # Backend: servidor HTTP del experimento. Usa backend/ e importa experimento/.
   - type: web
-    name: grover-mutacion-api
+    name: grover-mutacion
     runtime: python
     plan: free
     region: virginia
     buildCommand: pip install -r backend/requirements.txt
     startCommand: uvicorn main:app --app-dir backend --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/salud
-    buildFilter:
-      paths:
-        - backend/**
-        - experimento/*.py
     envVars:
       - key: PYTHON_VERSION
         value: "3.12.10"
-      # El plan gratuito tiene 0,1 CPU: Qiskit Aer es más rápido con un solo hilo.
+      # El plan gratuito tiene 0,1 CPU: Qiskit Aer va mejor con un solo hilo.
       - key: OMP_NUM_THREADS
         value: "1"
       # Máximo de repeticiones por solicitud, para que cada ejecución termine en pocos minutos.
       - key: REPETICIONES_MAX
         value: "20"
-
-  # Frontend: interfaz web. Al compilarse, escribe en backend.js la URL pública del backend.
-  - type: web
-    name: grover-mutacion-web
-    runtime: static
-    rootDir: frontend
-    buildCommand: 'echo "const URL_BACKEND = \"$URL_BACKEND\";" > backend.js'
-    staticPublishPath: .
-    envVars:
-      - key: URL_BACKEND
-        fromService:
-          name: grover-mutacion-api
-          type: web
-          envVarKey: RENDER_EXTERNAL_URL

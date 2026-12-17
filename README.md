@@ -13,13 +13,11 @@ navegador (frontend)  --GET /api/experimento/2, /3, /4-->  backend (FastAPI)  --
                       <----------- JSON por tamaño ------------
 ```
 
-El backend y el frontend son proyectos separados: se ejecutan y se despliegan por separado, y solo se comunican por HTTP. El backend no copia el núcleo: lo importa desde `experimento/`.
+El backend y el frontend son proyectos separados y solo se comunican por HTTP. Para desplegarlos juntos, el backend también sirve la página de `frontend/`: la página queda en `/` y la API en `/api`, en el mismo servidor. El backend no copia el núcleo: lo importa desde `experimento/`.
 
 ## Ejecutar en local
 
-Hacen falta dos terminales, una para cada proyecto.
-
-**Terminal 1, backend** (queda en http://localhost:8000; la documentación de la API está en http://localhost:8000/docs):
+Basta con encender el backend, que también sirve la página:
 
 ```
 cd backend
@@ -27,39 +25,47 @@ pip install -r requirements.txt
 uvicorn main:app --reload
 ```
 
-**Terminal 2, frontend** (queda en http://localhost:5500):
+Luego se abre http://localhost:8000 en el navegador (la documentación de la API está en http://localhost:8000/docs). Al abrirse, la página ejecuta el experimento con la semilla 2026 y 10 repeticiones; en una PC de escritorio tarda unos 40 segundos.
 
-```
-cd frontend
-python -m http.server 5500
-```
-
-Luego se abre http://localhost:5500 en el navegador. Al abrirse, la página ejecuta el experimento con la semilla 2026 y 10 repeticiones; en una PC de escritorio tarda unos 40 segundos.
+Para trabajar en el frontend por separado, también se puede servir aparte con `python -m http.server 5500` desde `frontend/` (con el backend encendido) y abrir http://localhost:5500.
 
 ## Desplegar en internet
 
-El proyecto se despliega en [Render](https://render.com) como dos servicios gratuitos, definidos en el archivo [`render.yaml`](render.yaml) (un *Blueprint*):
+El proyecto se despliega en [Render](https://render.com) como **un solo servicio web gratuito** (`grover-mutacion`, 0,1 CPU y 512 MB), definido en [`render.yaml`](render.yaml). El mismo servicio responde la API y entrega la página.
 
-| Servicio | Qué es | Plan |
-|---|---|---|
-| `grover-mutacion-api` | El backend (FastAPI), con la carpeta `experimento/`. | Web Service gratuito (0,1 CPU, 512 MB) |
-| `grover-mutacion-web` | El frontend, publicado como sitio estático. | Static Site gratuito |
+Como el repositorio es público, no hace falta dar permisos de GitHub a Render ni ser dueño del repositorio.
 
-### Pasos
+### Opción A: con el Blueprint (recomendada)
 
-1. Crear una cuenta en Render y conectar GitHub.
-2. Abrir [New > Blueprint](https://dashboard.render.com/blueprint/new?repo=https%3A%2F%2Fgithub.com%2FRutbelCarlosTC%2FTAIS-proyectoFinal), elegir este repositorio y la rama `main`, revisar los dos servicios y aplicar.
-3. Esperar a que los dos servicios terminen de desplegarse. El backend tarda más, porque instala Qiskit.
-4. Abrir la URL del sitio estático (`https://grover-mutacion-web....onrender.com`).
+1. Crear una cuenta en Render.
+2. Abrir https://render.com/deploy?repo=https://github.com/RutbelCarlosTC/TAIS-proyectoFinal
+3. Revisar que aparezca un servicio web con plan **Free** y aplicar.
 
-No hay que copiar ninguna URL a mano. Al compilar el frontend, Render escribe la URL pública del backend en `frontend/backend.js` (variable `URL_BACKEND`, tomada de `RENDER_EXTERNAL_URL` del backend). En local ese archivo queda vacío y la página usa `http://localhost:8000`.
+### Opción B: a mano, como repositorio público
 
-Para comprobar el backend por separado, se abre `https://<url-del-backend>/api/salud`.
+En el Dashboard de Render: **New > Web Service > Public Git Repository**, se pega `https://github.com/RutbelCarlosTC/TAIS-proyectoFinal` y se llena:
+
+| Campo | Valor |
+|---|---|
+| Name | `grover-mutacion` |
+| Region | Virginia (US East) |
+| Branch | `main` |
+| Language | Python 3 |
+| Build Command | `pip install -r backend/requirements.txt` |
+| Start Command | `uvicorn main:app --app-dir backend --host 0.0.0.0 --port $PORT` |
+| Instance Type | Free |
+| Environment Variables | `PYTHON_VERSION` = `3.12.10`, `OMP_NUM_THREADS` = `1`, `REPETICIONES_MAX` = `20` |
+| Health Check Path (en *Advanced*) | `/api/salud` |
+
+### Después de desplegar
+
+- La primera compilación tarda varios minutos, porque instala Qiskit.
+- La página queda en `https://grover-mutacion....onrender.com` y la comprobación del servidor en `/api/salud`.
+- Si el servicio se creó desde el repositorio público, un `git push` **no** lo actualiza solo: hay que presionar **Manual Deploy > Deploy latest commit** en Render.
 
 ### Tener en cuenta
 
 - El plan gratuito tiene 0,1 CPU: en el servidor, cada ejecución tarda varios minutos (con 3 repeticiones, alrededor de dos). Por eso, desplegada, la página no ejecuta nada al abrirse, empieza con 3 repeticiones y el backend acepta como máximo 20 (`REPETICIONES_MAX`).
-- El backend se duerme tras 15 minutos sin visitas; la primera solicitud después tarda alrededor de un minuto más.
-- La API no tiene inicio de sesión: cualquiera con la URL puede ejecutar experimentos. Para que solo la página del proyecto pueda usarla desde el navegador, se define `ORIGENES_PERMITIDOS` en el backend con la URL del sitio estático.
-- Cada `git push` a `main` vuelve a desplegar el servicio cuyos archivos cambiaron.
+- El servicio se duerme tras 15 minutos sin visitas; la primera solicitud después tarda alrededor de un minuto más.
+- La API no tiene inicio de sesión: cualquiera con la URL puede ejecutar experimentos. `REPETICIONES_MAX` limita el costo de cada solicitud.
 - Todo se simula con Qiskit Aer. Nunca se debe agregar un token de IBM Quantum al repositorio ni al servidor.

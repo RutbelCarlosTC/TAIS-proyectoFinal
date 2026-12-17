@@ -4,9 +4,12 @@ Recibe los parámetros de la interfaz web, los valida, ejecuta el experimento de
 de registro con el módulo de ../experimento y responde en JSON. La interfaz pide los
 tamaños 2, 3 y 4 uno tras otro, como describe la arquitectura del artículo.
 
+Además sirve la página de ../frontend en la raíz (/), para que los dos proyectos puedan
+desplegarse juntos en un solo servicio. La API está en /api.
+
 Ejecutar en local (desde la carpeta backend/):
     uvicorn main:app --reload
-Documentación interactiva de la API: http://localhost:8000/docs
+Página: http://localhost:8000    Documentación interactiva de la API: http://localhost:8000/docs
 """
 import json
 import os
@@ -17,9 +20,11 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.staticfiles import StaticFiles
 
 # El núcleo del experimento está en ../experimento; se agrega esa carpeta para poder importarlo.
 CARPETA_EXPERIMENTO = Path(__file__).resolve().parent.parent / "experimento"
+CARPETA_FRONTEND = Path(__file__).resolve().parent.parent / "frontend"
 sys.path.insert(0, str(CARPETA_EXPERIMENTO))
 
 import ejecutar_experimento as ex  # noqa: E402
@@ -69,13 +74,8 @@ def describir(m):
 
 
 # ---------------------------------------------------------------------------
-# Rutas
+# Rutas de la API
 # ---------------------------------------------------------------------------
-@app.get("/")
-def inicio():
-    return {"mensaje": "API del experimento de mutación sobre Grover", "documentacion": "/docs"}
-
-
 @app.get("/api/salud")
 def salud():
     """Comprueba que el servidor responde y muestra las versiones de Qiskit."""
@@ -143,3 +143,11 @@ def circuito(n: int, mutante: str = "original", objetivo: int = Query(0, ge=0)):
         "exito_mutante": float(mutado[objetivo]),
         "fidelidad": gm.fidelidad(gm.estado(n, objetivo), gm.estado(n, objetivo, m)),
     }
+
+
+# ---------------------------------------------------------------------------
+# Página web
+# ---------------------------------------------------------------------------
+# La carpeta ../frontend se sirve en la raíz. Va al final para que las rutas /api tengan prioridad.
+if CARPETA_FRONTEND.is_dir():
+    app.mount("/", StaticFiles(directory=CARPETA_FRONTEND, html=True), name="frontend")
