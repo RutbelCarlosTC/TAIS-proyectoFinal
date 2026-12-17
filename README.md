@@ -57,15 +57,27 @@ En el Dashboard de Render: **New > Web Service > Public Git Repository**, se peg
 | Environment Variables | `PYTHON_VERSION` = `3.12.10`, `OMP_NUM_THREADS` = `1`, `REPETICIONES_MAX` = `20` |
 | Health Check Path (en *Advanced*) | `/api/salud` |
 
+### Opción C: con una imagen de Docker construida en la PC
+
+Render no recibe archivos subidos directamente: descarga la imagen desde un registro de contenedores, por ejemplo Docker Hub. El [`Dockerfile`](Dockerfile) arma una imagen con el backend, los dos módulos del núcleo y la página. Hace falta Docker Desktop y una cuenta de Docker Hub (`<usuario>` es ese nombre de usuario).
+
+1. Iniciar sesión en Docker Hub (pide la contraseña o un token de acceso): `docker login`
+2. Construir la imagen, desde la raíz del proyecto: `docker build --platform=linux/amd64 -t <usuario>/grover-mutacion:latest .`
+3. Probarla en local (opcional) y abrir http://localhost:10000: `docker run --rm -p 10000:10000 <usuario>/grover-mutacion:latest`
+4. Subirla a Docker Hub: `docker push <usuario>/grover-mutacion:latest`
+5. En el Dashboard de Render: **New > Web Service > Existing Image**, pegar `docker.io/<usuario>/grover-mutacion:latest` y elegir región Virginia, plan **Free** y Health Check Path `/api/salud`. Las variables de entorno ya vienen dentro de la imagen.
+
+Para actualizarla: se repiten los pasos 2 y 4, y en Render se presiona **Manual Deploy > Deploy latest reference**. La imagen queda pública en Docker Hub; no contiene contraseñas ni tokens.
+
 ### Después de desplegar
 
-- La primera compilación tarda varios minutos, porque instala Qiskit.
+- La primera compilación tarda varios minutos, porque instala Qiskit (en la opción C ya viene instalado en la imagen).
 - La página queda en `https://grover-mutacion....onrender.com` y la comprobación del servidor en `/api/salud`.
 - Si el servicio se creó desde el repositorio público, un `git push` **no** lo actualiza solo: hay que presionar **Manual Deploy > Deploy latest commit** en Render.
 
 ### Tener en cuenta
 
-- El plan gratuito tiene 0,1 CPU: en el servidor, cada ejecución tarda varios minutos (con 3 repeticiones, alrededor de dos). Por eso, desplegada, la página no ejecuta nada al abrirse, empieza con 3 repeticiones y el backend acepta como máximo 20 (`REPETICIONES_MAX`).
+- El plan gratuito tiene 0,1 CPU: en el servidor, cada ejecución tarda un buen rato (con 3 repeticiones, unos 80 segundos en Docker limitado a 0,1 CPU; con 20, varios minutos). Por eso, desplegada, la página no ejecuta nada al abrirse, empieza con 3 repeticiones y el backend acepta como máximo 20 (`REPETICIONES_MAX`).
 - El servicio se duerme tras 15 minutos sin visitas; la primera solicitud después tarda alrededor de un minuto más.
 - La API no tiene inicio de sesión: cualquiera con la URL puede ejecutar experimentos. `REPETICIONES_MAX` limita el costo de cada solicitud.
 - Todo se simula con Qiskit Aer. Nunca se debe agregar un token de IBM Quantum al repositorio ni al servidor.
