@@ -38,27 +38,28 @@ Luego se abre http://localhost:5500 en el navegador. Al abrirse, la página ejec
 
 ## Desplegar en internet
 
-Se despliegan dos servicios: el backend en un servicio que ejecute Python y el frontend en un hosting de páginas estáticas. Antes hay que subir el proyecto a un repositorio de GitHub, con las tres carpetas.
+El proyecto se despliega en [Render](https://render.com) como dos servicios gratuitos, definidos en el archivo [`render.yaml`](render.yaml) (un *Blueprint*):
 
-### 1. Backend (por ejemplo, un Web Service de Render)
+| Servicio | Qué es | Plan |
+|---|---|---|
+| `grover-mutacion-api` | El backend (FastAPI), con la carpeta `experimento/`. | Web Service gratuito (0,1 CPU, 512 MB) |
+| `grover-mutacion-web` | El frontend, publicado como sitio estático. | Static Site gratuito |
 
-- Repositorio: el del proyecto, desde la raíz (el backend necesita la carpeta `experimento/`).
-- Comando de instalación: `pip install -r backend/requirements.txt`
-- Comando de inicio: `uvicorn main:app --app-dir backend --host 0.0.0.0 --port $PORT`
-- Variables de entorno:
-  - `PYTHON_VERSION` = `3.12.10`
-  - `ORIGENES_PERMITIDOS` = la URL del frontend, por ejemplo `https://grover-mutacion.netlify.app` (así solo esa página puede usar la API desde el navegador).
-  - `REPETICIONES_MAX` = `20` (opcional: limita cuánto puede pedir cada visitante).
-- Para comprobarlo, se abre `https://<url-del-backend>/api/salud`.
+### Pasos
 
-### 2. Frontend (Netlify, GitHub Pages, Vercel o un Static Site de Render)
+1. Crear una cuenta en Render y conectar GitHub.
+2. Abrir [New > Blueprint](https://dashboard.render.com/blueprint/new?repo=https%3A%2F%2Fgithub.com%2FRutbelCarlosTC%2FTAIS-proyectoFinal), elegir este repositorio y la rama `main`, revisar los dos servicios y aplicar.
+3. Esperar a que los dos servicios terminen de desplegarse. El backend tarda más, porque instala Qiskit.
+4. Abrir la URL del sitio estático (`https://grover-mutacion-web....onrender.com`).
 
-- En `frontend/config.js` se cambia `API_URL` por la URL pública del backend.
-- Se publica la carpeta `frontend/` tal como está: no necesita compilarse.
+No hay que copiar ninguna URL a mano. Al compilar el frontend, Render escribe la URL pública del backend en `frontend/backend.js` (variable `URL_BACKEND`, tomada de `RENDER_EXTERNAL_URL` del backend). En local ese archivo queda vacío y la página usa `http://localhost:8000`.
+
+Para comprobar el backend por separado, se abre `https://<url-del-backend>/api/salud`.
 
 ### Tener en cuenta
 
-- Los planes gratuitos tienen menos CPU que una PC y se duermen cuando nadie los usa: la primera solicitud después de un rato tarda más, y 100 repeticiones pueden tardar muchos minutos. Para una demostración conviene usar entre 10 y 20.
-- La API no tiene inicio de sesión: cualquiera con la URL puede ejecutar experimentos. `REPETICIONES_MAX` limita el costo de cada solicitud.
-- Si se despliega públicamente, conviene poner `EJECUTAR_AL_CARGAR = false` en `frontend/config.js`, para que cada visita no ejecute el experimento.
+- El plan gratuito tiene 0,1 CPU: en el servidor, cada ejecución tarda varios minutos (con 3 repeticiones, alrededor de dos). Por eso, desplegada, la página no ejecuta nada al abrirse, empieza con 3 repeticiones y el backend acepta como máximo 20 (`REPETICIONES_MAX`).
+- El backend se duerme tras 15 minutos sin visitas; la primera solicitud después tarda alrededor de un minuto más.
+- La API no tiene inicio de sesión: cualquiera con la URL puede ejecutar experimentos. Para que solo la página del proyecto pueda usarla desde el navegador, se define `ORIGENES_PERMITIDOS` en el backend con la URL del sitio estático.
+- Cada `git push` a `main` vuelve a desplegar el servicio cuyos archivos cambiaron.
 - Todo se simula con Qiskit Aer. Nunca se debe agregar un token de IBM Quantum al repositorio ni al servidor.

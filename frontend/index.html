@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="estilos.css">
   <!-- Chart.js dibuja los gráficos. -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="backend.js"></script>
   <script src="config.js"></script>
   <script src="app.js" defer></script>
 </head>
@@ -31,8 +32,9 @@
         </label>
         <button type="submit" id="boton-ejecutar">Ejecutar</button>
       </form>
-      <p class="nota">La interfaz pide al servidor los experimentos de 2, 3 y 4 qubits, uno tras otro. Con 10
-        repeticiones tarda alrededor de un minuto; con 100, varios minutos.</p>
+      <p class="nota">La interfaz pide al servidor los experimentos de 2, 3 y 4 qubits, uno tras otro. En una
+        PC, 10 repeticiones tardan menos de un minuto. En el servidor gratuito cada ejecución tarda varios
+        minutos, y si el servidor estaba inactivo, la primera respuesta demora alrededor de un minuto más.</p>
       <ol id="progreso" class="progreso"></ol>
     </section>
 

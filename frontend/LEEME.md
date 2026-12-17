@@ -18,7 +18,8 @@ y se abre http://localhost:5500.
 |---|---|
 | `index.html` | La estructura de la página: formulario, filtros, tablas, gráficos e inspector. |
 | `estilos.css` | Los estilos, con tema claro y oscuro. |
-| `config.js` | La URL del backend y los valores iniciales. Es lo único que se cambia al desplegar. |
+| `backend.js` | La URL pública del backend. En local queda vacía; Render la escribe al desplegar. |
+| `config.js` | Elige la URL del backend (local o desplegada) y los valores iniciales del formulario. |
 | `app.js` | La lógica: pide los datos, calcula las métricas y dibuja tablas y gráficos. |
 
 ## Qué hace la página
@@ -40,7 +41,6 @@ y se abre http://localhost:5500.
 
 ## Desplegar
 
-1. Cambiar `API_URL` en `config.js` por la URL pública del backend.
-2. Publicar esta carpeta en un hosting estático (Netlify, GitHub Pages, Vercel o un Static Site de Render).
+Con el `render.yaml` de la raíz, Render publica esta carpeta como sitio estático y escribe la URL del backend en `backend.js` (ver `../README.md`). En otro hosting estático basta con poner la URL del backend en `backend.js` y publicar la carpeta tal como está.
 
 Los gráficos usan Chart.js desde una CDN; si no carga, las mismas cifras siguen disponibles en "Ver como tabla".
