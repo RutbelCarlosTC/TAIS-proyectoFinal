@@ -31,6 +31,8 @@ Para trabajar en el frontend por separado, también se puede servir aparte con `
 
 ## Desplegar en internet
 
+**Versión desplegada:** https://grover-mutacion.onrender.com (la API en `/api` y su documentación en `/docs`).
+
 El proyecto se despliega en [Render](https://render.com) como **un solo servicio web gratuito** (`grover-mutacion`, 0,1 CPU y 512 MB), definido en [`render.yaml`](render.yaml). El mismo servicio responde la API y entrega la página.
 
 Como el repositorio es público, no hace falta dar permisos de GitHub a Render ni ser dueño del repositorio.
@@ -77,7 +79,7 @@ Para actualizarla: se repiten los pasos 2 y 4, y en Render se presiona **Manual 
 
 ### Tener en cuenta
 
-- El plan gratuito tiene 0,1 CPU: en el servidor, cada ejecución tarda un buen rato (con 3 repeticiones, unos 80 segundos en Docker limitado a 0,1 CPU; con 20, varios minutos). Por eso, desplegada, la página no ejecuta nada al abrirse, empieza con 3 repeticiones y el backend acepta como máximo 20 (`REPETICIONES_MAX`).
+- El plan gratuito tiene 0,1 CPU: en el servidor, cada ejecución tarda un buen rato (con 3 repeticiones, unos 2 minutos en Render: 17 s con 2 qubits, 32 s con 3 y 67 s con 4; con 20, varios minutos). Por eso, desplegada, la página no ejecuta nada al abrirse, empieza con 3 repeticiones y el backend acepta como máximo 20 (`REPETICIONES_MAX`).
 - El servicio se duerme tras 15 minutos sin visitas; la primera solicitud después tarda alrededor de un minuto más.
 - La API no tiene inicio de sesión: cualquiera con la URL puede ejecutar experimentos. `REPETICIONES_MAX` limita el costo de cada solicitud.
 - Todo se simula con Qiskit Aer. Nunca se debe agregar un token de IBM Quantum al repositorio ni al servidor.
